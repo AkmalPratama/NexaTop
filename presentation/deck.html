@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NexaTop · Hackathon Pitch</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root {
+    --bg:#0b0f1a; --panel:#141c2e; --panel2:#1a2438; --line:#263350;
+    --text:#eaf0fb; --muted:#93a2bd; --accent:#5b8cff; --accent2:#7b5bff;
+    --ok:#37d399; --work:#f0b34b; --warn:#ff6b6b; --new:#8b93ff;
+  }
+  html,body { margin:0; background:var(--bg); color:var(--text);
+    font-family: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .slide { position:relative; width:1280px; height:720px; padding:56px 68px; overflow:hidden;
+    page-break-after:always; display:flex; flex-direction:column;
+    background:
+      radial-gradient(900px 500px at 88% -8%, rgba(123,91,255,.22) 0%, transparent 60%),
+      radial-gradient(700px 420px at -5% 105%, rgba(91,140,255,.16) 0%, transparent 55%),
+      var(--bg); }
+  .slide:last-child { page-break-after:auto; }
+  .bar { position:absolute; left:0; top:0; height:6px; width:100%;
+    background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+  .brand { position:absolute; left:68px; bottom:30px; font-size:15px; color:var(--muted); letter-spacing:.03em; }
+  .brand b { color:var(--text); }
+  .pageno { position:absolute; right:68px; bottom:30px; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .time { position:absolute; right:68px; top:34px; font-size:13px; font-weight:600; letter-spacing:.06em;
+    color:var(--accent); background:rgba(91,140,255,.12); border:1px solid rgba(91,140,255,.3);
+    padding:6px 12px; border-radius:999px; font-variant-numeric:tabular-nums; }
+  .eyebrow { font-size:15px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { font-size:76px; line-height:1.02; margin:14px 0 0; font-weight:800; letter-spacing:-.02em; }
+  h2 { font-size:46px; line-height:1.06; margin:8px 0 0; font-weight:750; letter-spacing:-.01em; }
+  .lede { font-size:23px; color:var(--muted); margin-top:16px; max-width:920px; line-height:1.45; }
+  .content { margin-top:auto; margin-bottom:auto; }
+  ul.bul { list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:16px; max-width:940px; }
+  ul.bul li { font-size:24px; line-height:1.4; padding-left:34px; position:relative; }
+  ul.bul li::before { content:""; position:absolute; left:0; top:11px; width:12px; height:12px; border-radius:3px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+  .accent { color:var(--accent); font-weight:700; }
+  .okc { color:var(--ok); font-weight:700; }
+  .warnc { color:var(--warn); font-weight:700; }
+
+  /* agent cards */
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:34px; }
+  .card { background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:18px; padding:26px; }
+  .card .ic { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; font-size:22px; margin-bottom:16px; }
+  .card h3 { font-size:25px; margin:0 0 6px; }
+  .card p { font-size:18px; color:var(--muted); margin:0; line-height:1.4; }
+  .ic.sales{ background:rgba(139,147,255,.16); color:var(--new); }
+  .ic.ful{ background:rgba(240,179,75,.16); color:var(--work); }
+  .ic.set{ background:rgba(55,211,153,.16); color:var(--ok); }
+
+  /* pipeline */
+  .pipe { display:flex; align-items:center; gap:14px; margin-top:38px; }
+  .node { flex:1; background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:20px 16px; text-align:center; }
+  .node.start { border-color:var(--accent); }
+  .node.end-ok { border-color:var(--ok); }
+  .node.end-warn { border-color:var(--warn); }
+  .node .t { font-size:20px; font-weight:700; }
+  .node .s { font-size:15px; color:var(--muted); margin-top:5px; }
+  .arrow { font-size:26px; color:var(--accent); }
+  .split { display:flex; flex-direction:column; gap:14px; flex:1; }
+  .paths { display:flex; gap:18px; margin-top:26px; }
+  .path { flex:1; border-radius:14px; padding:16px 18px; font-size:17px; line-height:1.4; }
+  .path.p-ok { background:rgba(55,211,153,.1); border:1px solid rgba(55,211,153,.35); }
+  .path.p-warn { background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.35); }
+  .path b { display:block; margin-bottom:4px; font-size:18px; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:34px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; text-align:center; }
+  .stat .v { font-size:40px; font-weight:800; color:var(--ok); letter-spacing:-.02em; }
+  .stat .l { font-size:15px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:.05em; }
+  .stat.a .v{ color:var(--accent);} .stat.b .v{ color:var(--work);} .stat.c .v{ color:var(--new);}
+
+  .center { align-items:center; text-align:center; }
+  .center h1 { font-size:96px; }
+  .logo { font-size:40px; color:#fff; width:76px; height:76px; border-radius:20px; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); margin:0 auto 8px; }
+  .tagline { font-size:34px; font-weight:750; margin-top:18px; }
+  .sub { font-size:21px; color:var(--muted); margin-top:10px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · TITLE -->
+<section class="slide">
+  <div class="bar"></div><div class="time">0:00 – 0:10</div>
+  <div class="content">
+    <div class="eyebrow">Hackathon · 60-second pitch</div>
+    <h1>NexaTop</h1>
+    <p class="lede">A one-person company, run entirely by autonomous AI agents — selling digital gaming top-ups like <span class="accent">Steam Wallet</span> and <span class="accent">Google Play</span> balance.</p>
+  </div>
+  <div class="brand">◆ <b>NexaTop</b> · Built with Qoder</div><div class="pageno">1 / 6</div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="slide">
+  <div class="bar"></div><div class="time">0:10 – 0:20</div>
+  <div class="content">
+    <div class="eyebrow">The problem</div>
+    <h2>Selling digital credits is 24/7 ops work</h2>
+    <ul class="bul">
+      <li>A solo founder can't staff <span class="accent">sales, fulfillment, and finance</span> around the clock.</li>
+      <li>Every order needs instant delivery, stock checks, refunds, and accounting.</li>
+      <li>Manual handling is slow, error-prone, and impossible to scale alone.</li>
+    </ul>
+  </div>
+  <div class="brand">◆ <b>NexaTop</b></div><div class="pageno">2 / 6</div>
+</section>
+
+<!-- 3 · SOLUTION -->
+<section class="slide">
+  <div class="bar"></div><div class="time">0:20 – 0:32</div>
+  <div class="content">
+    <div class="eyebrow">The solution</div>
+    <h2>Three agents, one company</h2>
+    <p class="lede">Autonomous agents that <span class="accent">hand work to each other</span> — no human in the loop per order.</p>
+    <div class="cards">
+      <div class="card"><div class="ic sales">◆</div><h3>Sales Agent</h3><p>Order intake &amp; payment capture.</p></div>
+      <div class="card"><div class="ic ful">◆</div><h3>Fulfillment Agent</h3><p>Stock allocation &amp; instant code delivery.</p></div>
+      <div class="card"><div class="ic set">◆</div><h3>Settlement Agent</h3><p>Revenue booking, refunds &amp; QA.</p></div>
+    </div>
+    <p class="lede" style="font-size:18px;margin-top:26px;">A <span class="accent">QoderWake heartbeat</span> wakes each agent to pull the next job and pass it on.</p>
+  </div>
+  <div class="brand">◆ <b>NexaTop</b></div><div class="pageno">3 / 6</div>
+</section>
+
+<!-- 4 · HOW IT WORKS -->
+<section class="slide">
+  <div class="bar"></div><div class="time">0:32 – 0:44</div>
+  <div class="content">
+    <div class="eyebrow">How it works</div>
+    <h2>An order runs itself</h2>
+    <div class="pipe">
+      <div class="node start"><div class="t">New order</div><div class="s">customer</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="t">Sales</div><div class="s">payment</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="t">Fulfillment</div><div class="s">stock</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="t">Settlement</div><div class="s">finance</div></div>
+      <div class="arrow">→</div>
+      <div class="split">
+        <div class="node end-ok"><div class="t">Delivered</div></div>
+        <div class="node end-warn"><div class="t">Refunded</div></div>
+      </div>
+    </div>
+    <div class="paths">
+      <div class="path p-ok"><b class="okc">Happy path</b> Code delivered · stock decremented · revenue booked.</div>
+      <div class="path p-warn"><b class="warnc">Exception path</b> Sold out? Auto-escalated to Settlement · customer refunded.</div>
+    </div>
+    <p class="lede" style="font-size:18px;margin-top:22px;">Founder watches a <span class="accent">virtual office</span>: live agents, order pipeline, revenue, activity log.</p>
+  </div>
+  <div class="brand">◆ <b>NexaTop</b></div><div class="pageno">4 / 6</div>
+</section>
+
+<!-- 5 · PROOF -->
+<section class="slide">
+  <div class="bar"></div><div class="time">0:44 – 0:54</div>
+  <div class="content">
+    <div class="eyebrow">It actually runs</div>
+    <h2>Verified end to end</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">3</div><div class="l">Autonomous agents</div></div>
+      <div class="stat a"><div class="v">0</div><div class="l">Manual steps / order</div></div>
+      <div class="stat b"><div class="v">2</div><div class="l">Paths: deliver &amp; refund</div></div>
+      <div class="stat c"><div class="v">Live</div><div class="l">Revenue booked</div></div>
+    </div>
+    <ul class="bul" style="margin-top:28px;">
+      <li>Orders complete <span class="okc">and</span> auto-refund on sold-out stock — both verified.</li>
+      <li>Founder controls: auto-traffic, restock inventory.</li>
+      <li>Minimal build capturing the full end-to-end user journey.</li>
+    </ul>
+  </div>
+  <div class="brand">◆ <b>NexaTop</b></div><div class="pageno">5 / 6</div>
+</section>
+
+<!-- 6 · CLOSE -->
+<section class="slide center">
+  <div class="bar"></div><div class="time">0:54 – 1:00</div>
+  <div class="content" style="margin:auto;">
+    <div class="logo">◆</div>
+    <div class="tagline">NexaTop — your company, on autopilot.</div>
+    <div class="sub">One founder. Infinite agents. Real orders.</div>
+    <div class="sub" style="margin-top:26px;color:var(--accent);font-weight:600;">Try the live demo · let's scale it together</div>
+  </div>
+  <div class="brand">◆ <b>NexaTop</b> · Built with Qoder</div><div class="pageno">6 / 6</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Dependencies (reinstall with `npm install`)
+node_modules/
+
+# OS junk
+.DS_Store
+
+# Screen recordings / large media
+*.mov
+*.mp4
+*.m4v
+
+# Logs
+*.log

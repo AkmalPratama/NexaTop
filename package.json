@@ -1,0 +1,14 @@
+{
+  "name": "nexatop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NexaTop — a one-person company run by autonomous agents selling digital gaming goods, with a virtual office UI for the founder.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

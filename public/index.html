@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NexaTop · Virtual Office</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>NexaTop <span class="tag">Virtual Office</span></h1>
+        <p class="muted">A one-person company run by autonomous agents · Steam &amp; Google Play top-ups</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="trafficBtn" class="btn ghost">Auto-traffic: Off</button>
+      <button id="wakeBtn" class="btn ghost">Pause heartbeat</button>
+    </div>
+  </header>
+
+  <section id="kpis" class="kpis"></section>
+
+  <main class="grid">
+    <section class="panel wide">
+      <h2>Agents</h2>
+      <div id="agents" class="agents"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Inventory</h2>
+        <div class="neworder">
+          <select id="productSel"></select>
+          <input id="qtyInput" type="number" min="1" max="99" value="1" />
+          <button id="placeBtn" class="btn primary">Place order</button>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+        <tbody id="inventory"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Order pipeline</h2>
+      <table class="tbl">
+        <thead><tr><th>Order</th><th>Product</th><th>Qty</th><th>Amount</th><th>Stage</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+      <p id="noOrders" class="muted empty">No orders yet. Place one, or turn on auto-traffic.</p>
+    </section>
+
+    <section class="panel activity">
+      <h2>Activity log</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
